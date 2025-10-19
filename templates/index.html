@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <h2>Active Users</h2>
+            {% for user in users %}
+                <div class="row">{{ user.username }}</div>
+            {% endfor %}
+        </div>
+        <div class="col-6">
+            <h2>Login</h2>
+            <form action="/login" method="POST" hx-boost="true">
+                <input type="text" name="username" id="username"/>
+                <label for="username">Username</label>
+                <input type="text" name="password" id="password"/>
+                <label for="password">Password</label>
+                <button>Submit</button>
+            </form>
+            <br>
+            <h2>Or create an account</h2>
+            <form action="/create" method="POST" hx-boost="true">
+                <input type="text" name="username" id="c-username"/>
+                <label for="c-username">Username</label>
+                <input type="text" name="password" id="c-password"/>
+                <label for="c-password">Password</label>
+                <button>Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

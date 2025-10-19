@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Hello {{ user.username }}!</h1>
+    <div class="row">
+        <div class="col-6">
+            <h2>Flags</h2>
+            {% for flag in flags %}
+            <div class="row">
+                <a href="{{ url_for('flag', username=user.username, flag=flag.id, verify=verify(url_for('flag', username=user.username, flag=flag.id)) ) }}" hx-boost="true">{{ flag.header }}</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row">
+        <form method="POST" action="{{ url_for('new_flag', username=user.username, verify=verify(url_for('new_flag', username=user.username))) }}">
+            <h2>Create New Flag</h2>
+            <input type="text" name="header" id="header">
+            <label for="header">Flag Name</label>
+            <input type="text" name="content" id="content">
+            <label for="content">Flag Content</label>
+            <button>Create</button>
+        </form>
+    </div>
+</div>
+<small>Your password is {{ user.password }} by the way, don't forget it!</small>
+{% endblock %}
